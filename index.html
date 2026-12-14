@@ -141,7 +141,32 @@ function render(){
 }
 generateAd.addEventListener("click",()=>{const product=adProduct.value.trim(),audience=adAudience.value.trim(),benefit=adBenefit.value.trim();if(!product||!audience||!benefit)return alert("กรอกสินค้า กลุ่มเป้าหมาย และจุดเด่นให้ครบก่อน");const lead=adTone.value==="exciting"?"อย่าพลาด! ":adTone.value==="professional"?"ขอแนะนำ ":"มารู้จักกับ ";const close=adTone.value==="exciting"?"สนใจแล้ว กดดูรายละเอียดได้เลย!":adTone.value==="professional"?"สอบถามข้อมูลเพิ่มเติมได้เลย":"แวะมาดูกัน แล้วบอกเราหน่อยว่าคุณคิดอย่างไร";adOutput.value=`${lead}${product}\\n\\nสำหรับ${audience} ที่กำลังมองหา${benefit}\\n\\n${close}\\n\\n#${product.replace(/\\s+/g,"")} #SocialAds`});
 copyAd.addEventListener("click",async()=>{if(!adOutput.value)return alert("ยังไม่มีข้อความให้คัดลอก");try{await navigator.clipboard.writeText(adOutput.value);alert("คัดลอกแล้ว")}catch(e){adOutput.select();alert("เลือกข้อความแล้ว กรุณากดคัดลอกจากเมนูมือถือ")}});
-useAd.addEventListener("click",()=>{if(!adOutput.value)return alert("สร้างข้อความก่อน");campText.value=adOutput.value;document.querySelector('[data-tab="campaigns"]').click()});
+
+document.getElementById("useAd").addEventListener("click",()=>{
+  const output = document.getElementById("adOutput");
+  const campaignText = document.getElementById("campText");
+  const tab = document.querySelector(
+    'nav button[data-tab="campaigns"]'
+  );
+
+  if (!output.value.trim()) {
+    alert("กรุณาสร้างข้อความโฆษณาก่อน");
+    return;
+  }
+
+  campaignText.value = output.value;
+  tab.click();
+
+  setTimeout(()=>{
+    document.getElementById("campaignForm")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    document.getElementById("campName").focus();
+  },200);
+});
+("click",()=>{if(!adOutput.value)return alert("สร้างข้อความก่อน");campText.value=adOutput.value;document.querySelector('[data-tab="campaigns"]').click()});
 render();
 </script>
 </body>
