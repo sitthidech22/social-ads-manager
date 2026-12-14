@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Ads Manager</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;color:#17233b;font-family:Arial,sans-serif}
+header{background:#172b4d;color:white;padding:24px 18px;border-radius:0 0 20px 20px}
+header h2{margin:0 0 8px}
+header p{margin:0;color:#ccd8e9;font-size:13px}
+main{padding:16px;max-width:800px;margin:auto}
+.card{background:white;padding:17px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 10px #0000000b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.platform{background:#f8faff;border:1px solid #e2e8f0;padding:15px;border-radius:12px}
+.platform strong{display:block;margin:7px 0}
+small{color:#78869a}
+.stat{font-size:25px;font-weight:bold;margin-top:8px}
+nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
+button{background:#2463eb;color:white;border:0;padding:12px 15px;border-radius:9px;font-size:14px;font-weight:bold}
+nav button{white-space:nowrap}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce3ee;border-radius:9px;margin:8px 0 15px;font-size:15px;background:white}
+.full{width:100%}
+.hidden{display:none}
+.item{border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:10px}
+.muted{color:#77849a;font-size:13px}
+footer{text-align:center;padding:20px;color:#8995a8}
+</style>
+</head>
+<body>
+<header>
+<h2>🚀 SOCIAL ADS MANAGER</h2>
+<p>AI Multi-Platform Advertising Manager</p>
+</header>
+<main>
+<nav>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('create')">สร้างโฆษณา</button>
+<button onclick="show('report')">รายงาน</button>
+</nav>
+<section id="home">
+<div class="card">
+<h3>📊 ภาพรวมระบบ</h3>
+<div class="grid">
+<div><small>แคมเปญทั้งหมด</small><div class="stat" id="total">0</div></div>
+<div><small>งบประมาณรวม</small><div class="stat" id="budget">0 ฿</div></div>
+</div>
+</div>
+<div class="card">
+<h3>🌐 แพลตฟอร์ม</h3>
+<div class="grid">
+<div class="platform">📘<strong>Facebook</strong><small>Meta Ads</small></div>
+<div class="platform">📸<strong>Instagram</strong><small>Meta Ads</small></div>
+<div class="platform">🎵<strong>TikTok</strong><small>TikTok Ads</small></div>
+<div class="platform">▶️<strong>YouTube</strong><small>Google Ads</small></div>
+</div>
+</div>
+<div class="card">
+<h3>📢 แคมเปญของฉัน</h3>
+<div id="campaigns">ยังไม่มีแคมเปญ</div>
+</div>
+</section>
+<section id="create" class="hidden">
+<div class="card">
+<h3>➕ สร้างแคมเปญใหม่</h3>
+<label>ชื่อแคมเปญ</label>
+<input id="name" placeholder="ชื่อแคมเปญ">
+<label>แพลตฟอร์ม</label>
+<select id="platform">
+<option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option>
+</select>
+<label>วัตถุประสงค์</label>
+<select id="goal">
+<option>เพิ่มผู้ติดตาม</option><option>เพิ่มยอดเข้าชม</option><option>เพิ่มข้อความ</option><option>เพิ่มยอดขาย</option><option>สร้างการรับรู้</option>
+</select>
+<label>งบประมาณ (บาท)</label>
+<input id="money" type="number" min="1" placeholder="เช่น 100">
+<label>ข้อความโฆษณา</label>
+<textarea id="content" rows="4" placeholder="เขียนข้อความโฆษณา"></textarea>
+<button class="full" onclick="save()">💾 บันทึกแคมเปญ</button>
+<p class="muted">บันทึกเป็นแบบร่าง ยังไม่มีการยิงโฆษณาจริง</p>
+</div>
+</section>
+<section id="report" class="hidden">
+<div class="card">
+<h3>📈 รายงานผลโฆษณา</h3>
+<p>ยังไม่มีข้อมูลโฆษณาจริง</p>
+<p class="muted">รอการเชื่อมต่อ API ของแต่ละแพลตฟอร์ม</p>
+</div>
+</section>
+</main>
+<footer>Social Ads Manager V1.0</footer>
+<script>
+function data(){
+try{return JSON.parse(localStorage.getItem('ads')||'[]')}
+catch(e){return []}
+}
+function show(id){
+['home','create','report'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function save(){
+let name=document.getElementById('name').value.trim();
+let money=Number(document.getElementById('money').value);
+if(!name||!Number.isFinite(money)||money<=0){
+alert('กรุณากรอกชื่อและงบประมาณให้ถูกต้อง');return;
+}
+let list=data();
+list.unshift({
+name:name,
+platform:document.getElementById('platform').value,
+goal:document.getElementById('goal').value,
+money:money,
+content:document.getElementById('content').value
+});
+localStorage.setItem('ads',JSON.stringify(list));
+document.getElementById('name').value='';
+document.getElementById('money').value='';
+document.getElementById('content').value='';
+render();show('home');alert('บันทึกแคมเปญเรียบร้อย');
+}
+function render(){
+let list=data();
+document.getElementById('total').textContent=list.length;
+document.getElementById('budget').textContent=list.reduce((a,b)=>a+b.money,0).toLocaleString('th-TH')+' ฿';
+let box=document.getElementById('campaigns');
+box.innerHTML='';
+if(!list.length){box.textContent='ยังไม่มีแคมเปญ';return;}
+list.forEach((x,i)=>{
+let item=document.createElement('div');item.className='item';
+let title=document.createElement('strong');title.textContent=x.name;
+let detail=document.createElement('p');
+detail.textContent=x.platform+' | '+x.goal+' | '+x.money+' บาท';
+let status=document.createElement('small');status.textContent='สถานะ: แบบร่าง';
+let del=document.createElement('button');del.textContent='ลบ';
+del.style.background='#d94343';
+del.onclick=()=>{
+if(confirm('ต้องการลบแคมเปญนี้หรือไม่')){
+let d=data();d.splice(i,1);
+localStorage.setItem('ads',JSON.stringify(d));render();
+}};
+item.append(title,detail,status,document.createElement('br'),del);
+box.appendChild(item);
+});
+}
+render();
+</script>
+</body>
+</html>
