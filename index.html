@@ -143,16 +143,14 @@ generateAd.addEventListener("click",()=>{const product=adProduct.value.trim(),au
 copyAd.addEventListener("click",async()=>{if(!adOutput.value)return alert("ยังไม่มีข้อความให้คัดลอก");try{await navigator.clipboard.writeText(adOutput.value);alert("คัดลอกแล้ว")}catch(e){adOutput.select();alert("เลือกข้อความแล้ว กรุณากดคัดลอกจากเมนูมือถือ")}});
 
 
+
 document.getElementById("useAd").addEventListener("click", () => {
   const output = document.getElementById("adOutput");
   const campaignText = document.getElementById("campText");
-  const campaignTab = document.querySelector(
-    'nav button[data-tab="campaigns"]'
-  );
   const campaignForm = document.getElementById("campaignForm");
 
-  if (!output || !campaignText || !campaignTab || !campaignForm) {
-    alert("ไม่พบช่องข้อมูลที่จำเป็น กรุณาตรวจสอบ ID");
+  if (!output || !campaignText || !campaignForm) {
+    alert("ไม่พบช่องข้อมูลที่จำเป็น");
     return;
   }
 
@@ -163,21 +161,39 @@ document.getElementById("useAd").addEventListener("click", () => {
     return;
   }
 
+  // สลับไปหน้าแคมเปญโดยตรง
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.toggle(
+      "active",
+      btn.dataset.tab === "campaigns"
+    );
+  });
+
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.toggle(
+      "active",
+      panel.id === "campaigns"
+    );
+  });
+
+  // นำข้อความไปใส่ในช่องแคมเปญ
   campaignText.value = text;
   campaignText.dispatchEvent(
     new Event("input", { bubbles: true })
   );
 
-  campaignTab.click();
+  campaignText.dispatchEvent(
+    new Event("change", { bubbles: true })
+  );
 
-  setTimeout(() => {
-    campaignForm.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-    campaignText.focus();
-  }, 300);
+  campaignForm.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  setTimeout(() => campaignText.focus(), 300);
 });
+
 
 render();
 </script>
